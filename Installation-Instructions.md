@@ -1,5 +1,5 @@
 The following installation instructions assume a Linux or WSL operating system.
-The options below include the installation of a custom setup for Firedrake and PETSc from either a shell script or a Docker image.
+The options below include the installation of a custom setup for Firedrake and PETSc from either a [shell script](#installing-firedrake-via-shell-script) or a [Docker image](#installing-firedrake-via-docker-image).
 Once Firedrake is installed (or if you already have a working installation), see the section on [installing Animate, Goalie, or Movement](#installing-animate-goalie-or-movement).
 
 ## Installing Firedrake via shell script
