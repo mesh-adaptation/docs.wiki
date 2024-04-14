@@ -2,7 +2,7 @@ The following installation instructions assume a Linux or WSL operating system.
 The options below include the installation of a custom setup for Firedrake and PETSc from either a shell script or a Docker image.
 If Firedrake is already installed, please see the section on [installing individual packages](#installing-individual-packages).
 
-## Shell script
+## Installing Firedrake via shell script
 
 Firedrake, along with PETSc, is required by Animate, Goalie, and Movement. It is available for installation via one of two shell scripts.
 
@@ -25,9 +25,20 @@ curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/m
 source install_firedrake_custom_mpi.sh
 ```
 
+## Installing Firedrake via Docker image
+
+A bespoke Firedrake Docker image exists and can be downloaded and installed as an alternative to the above:
+```
+docker pull jwallwork/firedrake-parmmg
+docker run --rm -it -v ${HOME}:${HOME} jwallwork/firedrake-parmmg
+```
+
+NOTE: by installing via a Docker image with ``${HOME}`` you are giving Docker access to your home space.
+
 ## Installing individual packages
 
 Suppose we want to install just one of Animate, Goalie, or Movement. Denoting the package of interest by `<PACKAGE>`, there are two options.
+In both cases, make sure that you have activated the Python virtual environment that was created when you installed Firedrake.
 
 ### Cloning via HTTPS
 
