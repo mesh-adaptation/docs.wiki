@@ -5,15 +5,22 @@ If Firedrake is already installed, please see the section on [installing individ
 ## Shell script
 
 Firedrake, along with PETSc, is required by Animate, Goalie, and Movement. It is available for installation via one of two shell scripts.
+
+### Default approach
+
 The first uses the default MPI packages found in the path:
 ```
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake.sh
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_options.txt
 source install_firedrake.sh
 ```
+
+### Approach with custom MPI
+
 The second allows customisation of the MPI packages by editing the associated shell script:
 ```
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake_custom_mpi.sh
+vim install_firedrake_custom_mpi.sh # make the desired edits
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_options.txt
 source install_firedrake_custom_mpi.sh
 ```
