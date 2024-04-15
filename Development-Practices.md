@@ -59,12 +59,22 @@ When you are ready to start work on an Issue, the recommended workflow is as fol
   * New PR links: [Animate](https://github.com/mesh-adaptation/animate/compare), [Goalie](https://github.com/mesh-adaptation/goalie/compare), [Movement](https://github.com/mesh-adaptation/movement/compare).
 7. *GitHub:* Start the PR text box with "Closes #XX.", where `XX` is the Issue number. If your PR addresses multiple issues then replicate this for each of them. These statements create links within GitHub such that merging the PR will close the corresponding Issues. Fill the rest of the text box with details of what the PR sets out to do and how it achieves this.
 8. *GitHub:* In the right-hand panel, add yourself to the list of assignees and replicate any labels from the Issue. Do not set a Project - they are for Issues only.
-9. *GitHub:* Once you have pushed any changes required to make the [Test Suite](./Coding-Practices#test-suite) pass, assign someone as a reviewer (if in doubt of who to assign, put [jwallwork23](https://github.com/jwallwork23)).
-10. *GitHub:* See [below](./Coding-Practices#review-process) for details on the review process. Once the reviewer is happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. DO NOT click this button until the PR has been approved.
+9. *GitHub:* Once you have pushed any changes required to make the [Test Suite](./Coding-Practices#test-suite) pass, assign one or more reviewer(s) (if in doubt of who to assign, put [jwallwork23](https://github.com/jwallwork23)).
+10. *GitHub:* See [below](./Coding-Practices#review-process) for details on the review process. If the reviewer(s) request changes, you will need to make edits to your branch and/or add comments to the PR to justify your approach. This will likely be an iterative back-and-forth process.
+11. *GitHub*: Once the reviewer(s) are happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. DO NOT click this button until the PR has been approved. It is good practice to delete your branch using the purple button once you have done this. (Remember to delete your local copy of the branch, too.)
 
 ## Review Process
 
-*[Details of the review process will appear here]*
+Here we assume two parties: **the developer(s)** (who wrote the code in the PR) and **the reviewer(s)** (who have been assigned to review the PR).
+We also assume that the process outlined in the [Pull Requests](#pull-requests) section above has been followed up to and including point 9.
+The recommended workflow for the reviewer(s) to follow is as follows:
+1. *GitHub*: Read through the PR description and any comments that have been left, replying if appropriate.
+2. *GitHub*: Check that all tests in the test suite have passed - the latest commit should have a green tick on the right-hand side. If there is a red cross then at least one test has failed.
+3. *GitHub*: Click the "Files changed" tab to view the code changes being proposed. You can leave inline comments on specific lines by clicking a specific line number or clicking and dragging over a range of line numbers. You can also leave comments on specific files using the speech bubble icon at the top of the changeset for that file.
+4. *Command line* (optional, but recommended): Check out the branch associated with the PR and run tests locally, for example any that have been mentioned specifically in the PR, any new demos introduced, and/or any other cases that you might be concerned about.
+5. *GitHub*: Once you are satisfied that you have made a decision about the PR, return to the "Files changed" tab and click the green "Review changes" button on the right-hand side. Choose to simply leave a comment (no conclusion yet), approve, or request changes for the PR and leave a summary comment justifying this choice.
+6. *GitHub*: If you did not approve the changes then there may be an iterative back-and-forth between the developer(s) and reviewer(s). In each iteration, follow the process outlined in points 1-5 above.
+7. *GitHub*: Upon approving the PR, DO NOT click merge - leave them to do that, as they might notice something they forgot at the last minute.
 
 ## Test Suite
 
