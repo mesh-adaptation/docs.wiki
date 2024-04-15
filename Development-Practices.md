@@ -21,7 +21,7 @@ f.rename("my_function")
 
 ## Projects
 
-### Mesh adaptation development board
+### Mesh Adaptation development board
 
 The three Mesh Adaptation codes and their documentation repo have a shared [Project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) for ongoing development work.
 The project board has five categories:
@@ -39,10 +39,13 @@ During the course of developing the mesh adaptation codes, it may be useful to s
 
 ## Issues
 
-* If you identify a bug, missing feature, or other issue with Movement then [raise and Issue](https://github.com/pyroteus/movement/issues/new/choose) for it.
-* Add labels to your issue using the right-hand panel, for example identifying whether it relates to a 'bug' or an 'enhancement'.
-* If you are happy to take on a particular issue, add yourself to the list of assignees using the right-hand panel.
-* Every pull request should have an associated issue. (Think of Issues like a ticketing system.)
+* If you identify a bug, missing feature, or other issue with one of the codes then raise and Issue for it:
+  * [Animate](https://github.com/mesh-adaptation/animate/issues/new/choose), [Goalie](https://github.com/mesh-adaptation/goalie/issues/new/choose), [Movement](https://github.com/mesh-adaptation/movement/issues/new/choose)
+* Add labels to your Issue using the right-hand panel, for example identifying whether it relates to a "bug" or an "enhancement". If you think the Issue is of high priority then use the "PRIORITY" label, too.
+* Add your new Issue to the [Mesh Adaptation development project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) and set its status to "Backlog" once the Issue is created. If you used the "PRIORITY" label above then use that status here, too.
+* Set the milestone of the Issue to an appropriate upcoming milestone from the drop-down menu.
+* If you are happy to take on a particular Issue, add yourself to the list of assignees using the right-hand panel.
+* Every Pull Request should have an associated Issue. (Think of Issues like a ticketing system.)
 
 ## Pull Requests
 
