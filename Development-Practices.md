@@ -1,16 +1,16 @@
-This page documents highly recommended practices for contributions to Animate, Goalie, and/or Movement. Please read the page in its entirety before starting development work.
+This page documents highly recommended practices for contributions to Animate, Goalie, and/or Movement (referred to herein as "the Mesh Adaptation codes". Please read the page in its entirety before starting development work.
 
-# License
+## License
 
 [Animate](https://github.com/mesh-adaptation/animate/blob/main/LICENSE), [Goalie](https://github.com/mesh-adaptation/goalie/blob/main/LICENSE), and [Movement](https://github.com/mesh-adaptation/movement/blob/main/LICENSE) have MIT licenses. Please familiarise yourself with their terms.
 
-# GitHub comments
+## GitHub comments
 
-* If you make a comment anywhere in the code and realise it wasn't quite right, **do not** delete the comment. Many users have GitHub configured to send them emails and trying to track down a deleted comment from an email can cause a lot of confusion.
-  * Instead of deleting the comment, edit it using ~~strikeout~~. (To do this, put `~~` before and after the text you want to strike out.)
-  * For extra clarity, add another comment to explain that what you said was incorrect and why.
+* If you make a comment anywhere in the GitHub API (e.g., on an Issue or PR) and realise it wasn't quite right, **do not** delete the comment. Many users have GitHub configured to send them emails and trying to track down a deleted comment from an email can cause a lot of confusion.
+  * Instead of deleting the comment, edit it and use ~~strikeout~~ to delete the offending text. (To do this, put `~~` before and after the text you want to strike out.)
+  * For extra clarity, add another comment starting with "Edit:", which explains that what you said was incorrect and why.
 
-# Code comments
+## Code comments
 
 * Make sure that comments are used wherever it isn't obvious what a piece of code is doing.
 * However, **do not** add comments when it is obvious, e.g.
@@ -19,14 +19,32 @@ This page documents highly recommended practices for contributions to Animate, G
 f.rename("my_function")
 ```
 
-# Issues
+## Projects
+
+### Mesh adaptation development board
+
+The three Mesh Adaptation codes and their documentation repo have a shared [Project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) for ongoing development work.
+The project board has five categories:
+1. Backlog - Issues that have been flagged but there are not currently any plans to address them.
+2. Priority - Issues that have been flagged as important and should be addressed as soon as possible.
+3. In progress - Issues for which one or more developers are currently working on addressing.
+4. In review - Issues for which there is at least one open Pull Request that has reviewers assigned to it.
+5. Done - Issues that have been addressed.
+
+Notice that all five categories refer to Issues. Pull Requests should not be put on the project board.
+
+### Other project boards
+
+During the course of developing the mesh adaptation codes, it may be useful to set up new project boards, e.g., for sprints or hackathons.
+
+## Issues
 
 * If you identify a bug, missing feature, or other issue with Movement then [raise and Issue](https://github.com/pyroteus/movement/issues/new/choose) for it.
 * Add labels to your issue using the right-hand panel, for example identifying whether it relates to a 'bug' or an 'enhancement'.
 * If you are happy to take on a particular issue, add yourself to the list of assignees using the right-hand panel.
 * Every pull request should have an associated issue. (Think of Issues like a ticketing system.)
 
-# Pull Requests
+## Pull Requests
 
 When you are ready to start work on an Issue, the recommended workflow is as follows.
 1. *Command line:* Check out the `main` branch (or whichever other branch you wish to start work from the head of).
@@ -40,14 +58,14 @@ When you are ready to start work on an Issue, the recommended workflow is as fol
 9. *GitHub:* Once you have pushed any changes required to make the [Test Suite](./Coding-Practices#test-suite) pass, assign someone as a reviewer (if in doubt of who to assign, put [jwallwork23](https://github.com/jwallwork23)).
 10. *GitHub:* See [below](./Coding-Practices#review-process) for details on the review process. Once the reviewer is happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. DO NOT click this button until the PR has been approved.
 
-# Review Process
+## Review Process
 
 *[Details of the review process will appear here]*
 
-# Test Suite
+## Test Suite
 
 *[Details of the test suite will appear here]*
 
-# Formatting
+## Formatting
 
 *[Details on formatting will appear here]*
