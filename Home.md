@@ -4,6 +4,7 @@
 
 * [Webpage](mesh-adaptation.github.io), including the manual, demos, and API documentation.
 * [Installation instructions](./Installation-Instructions).
+* [Citing Animate, Goalie, and/or Movement](./Citing).
 
 ## Developers
 
