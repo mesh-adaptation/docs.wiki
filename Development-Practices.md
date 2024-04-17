@@ -137,4 +137,13 @@ In some cases, there will still be formatting issues that you will need to fix m
 
 ## Docker build
 
-*[Details on weekly Docker build will appear here]*
+The Mesh Adaptation Docs repository contains the configuration files for the bespoke Firedrake Docker image mentioned on the [installation instructions page](./Installation-Instructions).
+This Docker image is based off the ["Firedrake vanilla"](https://github.com/firedrakeproject/firedrake/blob/master/docker/Dockerfile.vanilla) one.
+It starts from that Docker image and makes some modifications before rebuilding:
+* Switch to the [`jwallwork23/firedrake-parmmg`](https://github.com/firedrakeproject/petsc/tree/jwallwork23/firedrake-parmmg) PETSc branch;
+* Install Animate;
+* Install Goalie;
+* Install Movement.
+
+The Docker image is automatically updated every Saturday night using GitHub Actions.
+If this update is successful then the result is pushed to DockerHub and used for subsequent CI jobs.
