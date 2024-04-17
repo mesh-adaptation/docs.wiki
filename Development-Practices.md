@@ -99,11 +99,14 @@ The key integration tests are driven by `test/test_demos.py` (`test_adjoint/test
 
 See the [Formatting](#formatting) section below.
 
+### Continuous integration (CI)
+
+*[TODO]*
+
 ### Notes on testing
 
-* Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test
-
-*[Details of the test suite will appear here]*
+* Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test is currently running.
+* The GitHub Actions workflows define a `GITHUB_ACTIONS_TEST_RUN` environment variable before running the tests. This can be used for debugging issues in the CI.
 
 ## Formatting
 
