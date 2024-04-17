@@ -55,3 +55,13 @@ git@github.com:mesh-adaptation/<PACKAGE>.git
 cd <PACKAGE>
 make install
 ```
+
+## Updating
+
+It is highly recommended to keep your Firedrake installation and Mesh Adaptation software stack up to date.
+**We recommend updating the full stack at least once every two months.**
+The quickest way to do this is to use the `firedrake-update` command from within an active virtual environment.
+This approach works well when there have been small changes to Firedrake and/or its associated dependencies and add-ons, but sometimes fails when there have been major changes.
+
+If the `firedrake-update` approach fails then we recommend creating a whole new Firedrake installation using one of the approaches described above.
+Note that the `--venv-name` command line option for the `firedrake-install` script can be useful for differentiating between different builds.
