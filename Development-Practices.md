@@ -101,13 +101,22 @@ See the [Formatting](#formatting) section below.
 
 ### Continuous integration (CI)
 
-*[TODO]*
+Whenever a developer opens a PR, pushes a commit to an open PR, or merges a PR into `main`, tests will be automatically triggered using GitHub Actions.
+(On the PR, these are referred to as "checks".)
+All tests will need to pass before a PR can be merged.
+The tests run in GitHub Actions consist of all the tests mentioned in the subsections above.
 
 ### Notes on testing
 
 * Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test is currently running.
 * The GitHub Actions workflows define a `GITHUB_ACTIONS_TEST_RUN` environment variable before running the tests. This can be used for debugging issues in the CI.
+* If a developer pushes a commit to a PR with CI tests that are still running, those tests will be cancelled and a new batch of tests will start using the most recent branch version.
+* Developers may also cancel GitHub Actions jobs if they deem it necessary, for example if a job looks like it has hung.
 
 ## Formatting
 
 *[Details on formatting will appear here]*
+
+## Docker build
+
+*[Details on weekly Docker build will appear here]*
