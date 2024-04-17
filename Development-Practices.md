@@ -76,7 +76,32 @@ The recommended workflow for the reviewer(s) to follow is as follows:
 6. *GitHub*: If you did not approve the changes then there may be an iterative back-and-forth between the developer(s) and reviewer(s). In each iteration, follow the process outlined in points 1-5 above.
 7. *GitHub*: Upon approving the PR, DO NOT click merge - leave them to do that, as they might notice something they forgot at the last minute.
 
-## Test Suite
+## Testing
+
+Animate, Goalie, and Movement each have dedicated test suites.
+All three have a subdirectory called `test` containing a mixture of unit tests and integration tests.
+Goalie also has a `test_adjoint` subdirectory, which includes tests for functionality making use of adjoint methods.
+(More accurately, the `test` subdirectory of Goalie includes test which *do not* make use of the adjoint, i.e., annotation is not turned on.)
+
+### Unit tests
+
+The unit tests use Python's `unittest` module to check the core functionalities of the modules work as expected:
+* Check functions and methods are usable.
+* Check that, given some input values, functions and methods produce the expected output values.
+* Check exceptions are raised in the cases where they would be expected and that they have the expected error messages.
+
+### Integration tests
+
+Integration tests exist to "check the code runs" for particular test cases.
+The key integration tests are driven by `test/test_demos.py` (`test_adjoint/test_demos.py` in the case of Goalie) in each package, which runs all the scripts in the `demos` subdirectory.
+
+### Formatting tests
+
+See the [Formatting](#formatting) section below.
+
+### Notes on testing
+
+* Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test
 
 *[Details of the test suite will appear here]*
 
