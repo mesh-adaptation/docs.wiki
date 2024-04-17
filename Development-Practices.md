@@ -116,7 +116,24 @@ The tests run in GitHub Actions consist of all the tests mentioned in the subsec
 
 ## Formatting
 
-*[Details on formatting will appear here]*
+Animate, Goalie, and Movement use [Ruff](https://docs.astral.sh/ruff/formatter) for formatting.
+It should be automatically installed into your virtual environment when you install any of the packages with the `make install` command.
+The configuration for Ruff can be found in the `pyproject.toml` files for each package, e.g., the line length limit is set to 88 characters.
+
+Ruff can be invoked manually from the command line using
+```
+ruff /path/to/code
+```
+or it can be applied to the whole package using the `make lint` command.
+The latter is also applied as part of the CI test suite and must pass in order for a PR to be merged.
+
+### Pre-commit hook
+
+It is highly recommended to use the pre-commit hooks that come with the packages during development.
+These will be automatically installed and set up with the `make install` command.
+Upon making any commit to Animate, Goalie, or Movement, the pre-commit hook will be invoked and will apply Ruff according to the `make lint` command mentioned above.
+If the pre-commit made any additional formatting changes then the commit will fail and you will need to retry.
+In some cases, there will still be formatting issues that you will need to fix manually.
 
 ## Docker build
 
