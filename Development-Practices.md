@@ -112,12 +112,21 @@ Whenever a developer opens a PR, pushes a commit to an open PR, or merges a PR i
 All tests will need to pass before a PR can be merged.
 The tests run in GitHub Actions consist of all the tests mentioned in the subsections above.
 
+### Code coverage
+
+Animate, Goalie, and Movement each target 100% code coverage.
+That is, we aim for every line of their source codes to be covered by tests.
+This is measured using the Python `coverage` package and can be checked with the `make coverage` command from the root level.
+This will run the test suite and keep track of which lines are being covered.
+To view and interact with the coverage report in HTML format, open the `htmlcov/index.html` file created.
+
 ### Notes on testing
 
 * Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test is currently running.
 * The GitHub Actions workflows define a `GITHUB_ACTIONS_TEST_RUN` environment variable before running the tests. This can be used for debugging issues in the CI.
 * If a developer pushes a commit to a PR with CI tests that are still running, those tests will be cancelled and a new batch of tests will start using the most recent branch version.
 * Developers may also cancel GitHub Actions jobs if they deem it necessary, for example if a job looks like it has hung.
+* The CI tests technically run the `make coverage` command rather than `make test`. The coverage report summary is printed to screen within the GitHub Actions job and this can be viewed. However, the actual coverage percentage is not checked as part of the tests at present.
 
 ## Formatting
 
