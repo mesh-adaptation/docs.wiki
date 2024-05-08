@@ -1,31 +1,34 @@
 The following installation instructions assume a Linux or WSL operating system.
-The options below include the installation of a custom setup for Firedrake and PETSc from either a [shell script](#installing-firedrake-via-shell-script) or a [Docker image](#installing-firedrake-via-docker-image).
+The mesh adaptation modules are dependent on a custom setup for Firedrake with PETSc from either a [shell script](#installing-firedrake-via-shell-script) or a [Docker image](#installing-firedrake-via-docker-image).
 Once Firedrake is installed (or if you already have a working installation), see the section on [installing Animate, Goalie, or Movement](#installing-animate-goalie-or-movement).
 
 ## Installing Firedrake via shell script
 
-Firedrake, along with PETSc, is required by Animate, Goalie, and Movement. It is available for installation via one of two shell scripts.
+Firedrake and PETSc are required by Animate, Goalie, and Movement. Choose from the following installation approaches for these packages.
 
 ### Default approach
 
-The first uses the default MPI packages found in the path:
+The first approach uses the default MPI packages found in the path.
+Run the following code to download and install Firedrake and PETSc using the associated shell script and bespoke PETSc options:
 ```
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake.sh
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_options.txt
 source install_firedrake.sh
 ```
 
-### Approach with custom MPI
+### Custom MPI approach
 
-The second allows customisation of the MPI packages by editing the associated shell script:
+The second approach allows customisation of the MPI packages by editing the associated shell script. First, download the install script and bespoke PETSc options using `curl`:
 ```
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake_custom_mpi.sh
-vim install_firedrake_custom_mpi.sh # make the desired edits
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_options.txt
+```
+Edit `install_firedrake_custom_mpi.sh` as desired. Then run the install script using `source`:
+```
 source install_firedrake_custom_mpi.sh
 ```
 
-## Installing Firedrake via Docker image
+## Docker image approach
 
 A bespoke Firedrake Docker image exists and can be downloaded and installed as an alternative to the above:
 ```
@@ -35,10 +38,14 @@ docker run --rm -it -v ${HOME}:${HOME} jwallwork/firedrake-parmmg
 
 NOTE: by installing via a Docker image with ``${HOME}`` you are giving Docker access to your home space.
 
-## Installing Animate, Goalie, or Movement
+## Installing Mesh Adaptation modules
 
-Suppose we want to install just one of Animate, Goalie, or Movement. Denoting the package of interest by `<PACKAGE>`, there are two options.
+The Mesh Adaptation packages can be installed through the following options, denoting the package of interest by `<PACKAGE>`.
 In both cases, make sure that you have activated the Python virtual environment that was created when you installed Firedrake.
+Ensure that you have activated the Python virtual environment associated with your Firedrake installation before following the steps below:
+```
+source /path/to/firedrake/bin/activate
+```
 
 ### Cloning via HTTPS
 
@@ -62,6 +69,7 @@ It is highly recommended to keep your Firedrake installation and Mesh Adaptation
 **We recommend updating the full stack at least once every two months.**
 The quickest way to do this is to use the `firedrake-update` command from within an active virtual environment.
 This approach works well when there have been small changes to Firedrake and/or its associated dependencies and add-ons, but sometimes fails when there have been major changes.
+See https://www.firedrakeproject.org/download.html for details on updating Firedrake.
 
 If the `firedrake-update` approach fails then we recommend creating a whole new Firedrake installation using one of the approaches described above.
 Note that the `--venv-name` command line option for the `firedrake-install` script can be useful for differentiating between different builds.
