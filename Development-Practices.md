@@ -1,4 +1,4 @@
-This page documents highly recommended practices for contributions to Animate, Goalie, and/or Movement (referred to herein as "the Mesh Adaptation codes". Please read the page in its entirety before starting development work.
+This page documents highly recommended practices for contributions to Animate, Goalie, and/or Movement (referred to herein as "the Mesh Adaptation codes"). Please read the page in its entirety before starting development work.
 
 ## License
 
@@ -39,7 +39,7 @@ During the course of developing the mesh adaptation codes, it may be useful to s
 
 ## Issues
 
-* If you identify a bug, missing feature, or other issue with one of the codes then raise and Issue for it:
+* If you identify a bug, missing feature, or other issue with one of the codes then raise an Issue for it:
   * New Issue links: [Animate](https://github.com/mesh-adaptation/animate/issues/new/choose), [Goalie](https://github.com/mesh-adaptation/goalie/issues/new/choose), [Movement](https://github.com/mesh-adaptation/movement/issues/new/choose)
 * Add labels to your Issue using the right-hand panel, for example identifying whether it relates to a "bug" or an "enhancement". If you think the Issue is of high priority then use the "PRIORITY" label, too.
 * Add your new Issue to the [Mesh Adaptation development project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) and set its status to "Backlog" once the Issue is created. If you used the "PRIORITY" label above then use that status here, too.
@@ -49,7 +49,7 @@ During the course of developing the mesh adaptation codes, it may be useful to s
 
 ## Pull Requests
 
-When you are ready to start work on an Issue, the recommended workflow is as follows.
+When you are ready to start work on an Issue, the recommended workflow is as follows. Note that if you are not a member of the `mesh-adaptation` organisation then you will have to fork the repository that you wish to contribute to.
 1. *Command line:* Check out the `main` branch (or whichever other branch you wish to start work from the head of).
 2. *Command line:* Run `git pull` to make sure you have the latest changes.
 3. *Command line:* Create a new branch with `git checkout -b XX_<branch_name>`, where `XX` is the Issue number and the branch name uses [snake_case](https://en.wikipedia.org/wiki/Snake_case), e.g., `3_blind_mice`.
@@ -131,22 +131,33 @@ To view and interact with the coverage report in HTML format, open the `htmlcov/
 
 ## Formatting
 
-Animate, Goalie, and Movement use [Ruff](https://docs.astral.sh/ruff/formatter) for formatting.
+Animate, Goalie, and Movement use [Ruff](https://docs.astral.sh/ruff/formatter) for linting and formatting.
 It should be automatically installed into your virtual environment when you install any of the packages with the `make install` command.
 The configuration for Ruff can be found in the `pyproject.toml` files for each package, e.g., the line length limit is set to 88 characters.
 
-Ruff can be invoked manually from the command line using
+### Linting
+
+Ruff can be invoked for linting manually from the command line using
 ```
-ruff /path/to/code
+ruff check /path/to/code
 ```
-or it can be applied to the whole package using the `make lint` command.
+This will check the code meets the formatting specifications.
+It can be applied to the whole package using the `make lint` command.
 The latter is also applied as part of the CI test suite and must pass in order for a PR to be merged.
+
+### Formatting
+
+Ruff can also be used to format the code according to specifications.
+This can be achieved with
+```
+ruff format /path/to/code
+```
 
 ### Pre-commit hook
 
 It is highly recommended to use the pre-commit hooks that come with the packages during development.
 These will be automatically installed and set up with the `make install` command.
-Upon making any commit to Animate, Goalie, or Movement, the pre-commit hook will be invoked and will apply Ruff according to the `make lint` command mentioned above.
+Upon making any commit to Animate, Goalie, or Movement, the pre-commit hook will be invoked and will use Ruff to format the code.
 If the pre-commit made any additional formatting changes then the commit will fail and you will need to retry.
 In some cases, there will still be formatting issues that you will need to fix manually.
 
