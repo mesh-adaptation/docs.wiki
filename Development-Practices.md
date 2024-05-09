@@ -1,4 +1,5 @@
-This page documents highly recommended practices for contributions to Animate, Goalie, and/or Movement (referred to herein as "the Mesh Adaptation codes"). Please read the page in its entirety before starting development work.
+This page documents highly recommended practices for contributions to the affiliated Mesh Adaptation modules (Animate, Goalie, and Movement).
+Please read the page in its entirety before starting development work.
 
 ## License
 
@@ -24,14 +25,15 @@ f.rename("my_function")
 ### Mesh Adaptation development board
 
 The three Mesh Adaptation codes and their documentation repo have a shared [Project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) for ongoing development work.
-The project board has five categories:
-1. Backlog - Issues that have been flagged but there are not currently any plans to address them.
-2. Priority - Issues that have been flagged as important and should be addressed as soon as possible.
-3. In progress - Issues for which one or more developers are currently working on addressing.
-4. In review - Issues for which there is at least one open Pull Request that has reviewers assigned to it.
-5. Done - Issues that have been addressed.
+The project board categories are:
+* **Backlog** - Issues that have been flagged but there are not currently any plans to address them.
+* **Priority** - Issues that have been flagged as important and should be addressed as soon as possible.
+* **In progress** - Issues for which one or more developers are currently working on addressing.
+* **Blocked** - Issues that cannot be progressed until one or more other issues are addressed.
+* **In review** - Issues for which there is at least one open Pull Request that has reviewers assigned to it.
+* **Done** - Issues that have been addressed.
 
-Notice that all five categories refer to Issues. Pull Requests should not be put on the project board.
+Notice that all the categories refer to [Issues](#issues). [Pull Requests](#pull-requests) should not be put on the project board.
 
 ### Other project boards
 
