@@ -42,7 +42,7 @@ During the course of developing the mesh adaptation codes, it may be useful to s
 ## Issues
 
 * If you identify a bug, missing feature, or other issue with one of the codes then raise an Issue for it:
-  * New Issue links: <a href="https://github.com/mesh-adaptation/animate/issues/new/choose" target="_blank">Animate</a>, [Goalie](https://github.com/mesh-adaptation/goalie/issues/new/choose), [Movement](https://github.com/mesh-adaptation/movement/issues/new/choose)
+  * New Issue links: <a href="https://github.com/mesh-adaptation/animate/issues/new/choose" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/issues/new/choose" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/issues/new/choose" target="_blank" rel="noopener noreferrer">Movement</a>.
 * Add labels to your Issue using the right-hand panel, for example identifying whether it relates to a "bug" or an "enhancement". If you think the Issue is of high priority then use the "PRIORITY" label, too.
 * Add your new Issue to the [Mesh Adaptation development project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) and set its status to "Backlog" once the Issue is created. If you used the "PRIORITY" label above then use that status here, too.
 * Set the milestone of the Issue to an appropriate upcoming milestone from the drop-down menu.
