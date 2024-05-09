@@ -55,28 +55,24 @@ When you are ready to start work on an Issue, the recommended workflow is as fol
 1. *Command line:* Check out the `main` branch (or whichever other branch you wish to start work from the head of).
 2. *Command line:* Run `git pull` to make sure you have the latest changes.
 3. *Command line:* Create a new branch with `git checkout -b XX_<branch_name>`, where `XX` is the Issue number and the branch name uses [snake_case](https://en.wikipedia.org/wiki/Snake_case), e.g., `3_blind_mice`.
-4. *Command line:* Whenever you make a change, commit it with a message starting with `#XX`, where again `XX` is the Issue number. This will provide updates to the Issue on progress that has been made (in the next step).* Note that formatting checks may cause your commits to fail on the first attempt - see [below](./Coding-Practices#formatting) for details.
-5. *Command line:* If you are adding new functionality then please add new tests to check things are working properly. (See the [Testing](#testing) section for more details.
+4. *Command line:* Whenever you make a change, commit it with a message starting with `#XX`, where again `XX` is the Issue number. This will provide updates to the Issue on progress that has been made (in the next step). Note: to start a commit message with a `#` you will need to change the comment character used by Git. To do this (setting the character to `&`, say):`git config --global core.commentChar &`. Also note: formatting checks may cause your commits to fail on the first attempt - see [below](#formatting) for details.
+5. *Command line:* If you are adding new functionality then please add new tests to check things are working properly. (See the [Testing](#testing) section for more details.)
 6. *Command line:* If you haven't contributed to the package before, add yourself to the contributors list by editing the `authors` dictionary in the `pyproject.toml` file.
 7. *Command line:* Once you are happy with your changes, push them to GitHub with `git push`. If this is the first time you have pushed your branch, you will need to set the remote, too, e.g., `git push -u origin 3_blind_mice`.
 8. *GitHub:* The first time you push the branch, a URL hint will appear for you to open a corresponding Pull Request (PR). Use that link (or the New Pull Request button) to open a PR.
-  * New PR links: [Animate](https://github.com/mesh-adaptation/animate/compare), [Goalie](https://github.com/mesh-adaptation/goalie/compare), [Movement](https://github.com/mesh-adaptation/movement/compare).
+  * New PR links: <a href="https://github.com/mesh-adaptation/animate/compare" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/compare" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/compare" target="_blank" rel="noopener noreferrer">Movement</a>.
 9. *GitHub:* Start the PR text box with "Closes #XX.", where `XX` is the Issue number. If your PR addresses multiple issues then replicate this for each of them. These statements create links within GitHub such that merging the PR will close the corresponding Issues. Fill the rest of the text box with details of what the PR sets out to do and how it achieves this.
 10. *GitHub:* In the right-hand panel, add yourself to the list of assignees and replicate any labels from the Issue. Do not set a Project - they are for Issues only.
-11. *GitHub:* Once you have pushed any changes required to make the [Test Suite](./Coding-Practices#test-suite) pass, assign one or more reviewer(s) (if in doubt of who to assign, put [jwallwork23](https://github.com/jwallwork23)).
-12. *GitHub:* See [below](./Coding-Practices#review-process) for details on the review process. If the reviewer(s) request changes, you will need to make edits to your branch and/or add comments to the PR to justify your approach. This will likely be an iterative back-and-forth process.
-13. *GitHub*: Once the reviewer(s) are happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. DO NOT click this button until the PR has been approved. It is good practice to delete your branch using the purple button once you have done this. (Remember to delete your local copy of the branch, too.)
-
-*Note: To start a commit message with a `#` you will need to change the comment character used by Git. To do this (setting the character to `&`, say):
-```
-git config --global core.commentChar &
-```
+11. *GitHub:* Once you have pushed any changes required to make the [Test Suite](#test-suite) pass, assign one or more reviewer(s) (if in doubt of who to assign, put [jwallwork23](https://github.com/jwallwork23)).
+12. *GitHub:* See [below](#review-process) for details on the review process. If the reviewer(s) request changes, you will need to make edits to your branch and/or add comments to the PR to justify your approach. This will likely be an iterative back-and-forth process.
+13. *GitHub*: Once the reviewer(s) are happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. DO NOT click this button until the PR has been approved. It is good practice to delete your branch using the purple button once you have done this.
+14. *Command line*: Remember to delete your local copy of the branch, too. This can be achieved with (for example) `git branch -D 3_blind_mice`.
 
 ## Review Process
 
-Here we assume two parties: **the developer(s)** (who wrote the code in the PR) and **the reviewer(s)** (who have been assigned to review the PR).
+Here we assume two parties: **the developer(s)** who wrote the code in the PR and **the reviewer(s)** who have been assigned to review the PR.
 We also assume that the process outlined in the [Pull Requests](#pull-requests) section above has been followed up to and including point 9.
-The recommended workflow for the reviewer(s) to follow is as follows:
+The recommended workflow for the **reviewer(s)** to follow is as follows:
 1. *GitHub*: Read through the PR description and any comments that have been left, replying if appropriate.
 2. *GitHub*: Check that all tests in the test suite have passed - the latest commit should have a green tick on the right-hand side. If there is a red cross then at least one test has failed.
 3. *GitHub*: Click the "Files changed" tab to view the code changes being proposed. You can leave inline comments on specific lines by clicking a specific line number or clicking and dragging over a range of line numbers. You can also leave comments on specific files using the speech bubble icon at the top of the changeset for that file.
@@ -87,10 +83,9 @@ The recommended workflow for the reviewer(s) to follow is as follows:
 
 ## Testing
 
-Animate, Goalie, and Movement each have dedicated test suites.
-All three have a subdirectory called `test` containing a mixture of unit tests and integration tests.
-Goalie also has a `test_adjoint` subdirectory, which includes tests for functionality making use of adjoint methods.
-(More accurately, the `test` subdirectory of Goalie includes test which *do not* make use of the adjoint, i.e., annotation is not turned on.)
+All Mesh Adaptation codes have a subdirectory called `test` containing dedicated test suites with a mixture of [unit tests](#unit-tests) and [integration tests](#integration-tests).
+Goalie also has an additional `test_adjoint` subdirectory, specifically for tests of functionality making use of adjoint methods where annotation is turned on.
+All tests which do not make use of the adjoint, i.e., annotation is not turned on, should be located under the standard `test` subdirectory.
 
 ### Unit tests
 
@@ -133,7 +128,7 @@ To view and interact with the coverage report in HTML format, open the `htmlcov/
 
 ## Formatting
 
-Animate, Goalie, and Movement use [Ruff](https://docs.astral.sh/ruff/formatter) for linting and formatting.
+The Mesh Adaptation codes use [Ruff](https://docs.astral.sh/ruff/formatter) for linting and formatting.
 It should be automatically installed into your virtual environment when you install any of the packages with the `make install` command.
 The configuration for Ruff can be found in the `pyproject.toml` files for each package, e.g., the line length limit is set to 88 characters.
 
@@ -159,13 +154,13 @@ ruff format /path/to/code
 
 It is highly recommended to use the pre-commit hooks that come with the packages during development.
 These will be automatically installed and set up with the `make install` command.
-Upon making any commit to Animate, Goalie, or Movement, the pre-commit hook will be invoked and will use Ruff to format the code.
+Upon making any commit to a Mesh Adaptation module, the pre-commit hook will be invoked and will use Ruff to format the code.
 If the pre-commit made any additional formatting changes then the commit will fail and you will need to retry.
 In some cases, there will still be formatting issues that you will need to fix manually.
 
 ## Docker build
 
-The Mesh Adaptation Docs repository contains the configuration files for the bespoke Firedrake Docker image mentioned on the [installation instructions page](./Installation-Instructions).
+The [Mesh Adaptation Docs repository](https://github.com/mesh-adaptation/mesh-adaptation-docs) contains the configuration files for the bespoke Firedrake Docker image mentioned on the [installation instructions page](./Installation-instructions).
 This Docker image is based off the ["Firedrake vanilla"](https://github.com/firedrakeproject/firedrake/blob/master/docker/Dockerfile.vanilla) one.
 It starts from that Docker image and makes some modifications:
 * Switch to the [`jwallwork23/firedrake-parmmg`](https://github.com/firedrakeproject/petsc/tree/jwallwork23/firedrake-parmmg) PETSc branch;
