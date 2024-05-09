@@ -2,7 +2,7 @@ The following installation instructions assume a Linux or WSL operating system.
 The mesh adaptation modules are dependent on a custom setup for Firedrake with PETSc from either a [shell script](#installing-firedrake-via-shell-script) or a [Docker image](#installing-firedrake-via-docker-image).
 Once Firedrake is installed (or if you already have a working installation), see the section on [installing Animate, Goalie, or Movement](#installing-animate-goalie-or-movement).
 
-## Installing custom Firedrake with PETSc
+## Installing Firedrake with custom PETSc
 
 Firedrake and PETSc are required by Animate, Goalie, and Movement. Choose from the following installation approaches for these packages.
 
