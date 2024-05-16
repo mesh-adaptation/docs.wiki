@@ -1,9 +1,9 @@
-This page documents highly recommended practices for contributions to the affiliated Mesh Adaptation modules (Animate, Goalie, and Movement).
-Please read the page in its entirety before starting development work.
+This page documents recommended practices for contributions to the affiliated Mesh Adaptation modules (Animate, Goalie, and Movement).
+However, the practices outlined here are meant as recommendations for new developers - they are not meant as strict rules to be adhered to.
 
 ## License
 
-[Animate](https://github.com/mesh-adaptation/animate/blob/main/LICENSE), [Goalie](https://github.com/mesh-adaptation/goalie/blob/main/LICENSE), and [Movement](https://github.com/mesh-adaptation/movement/blob/main/LICENSE) have MIT licenses. Please familiarise yourself with their terms.
+[Animate](https://github.com/mesh-adaptation/animate/blob/main/LICENSE), [Goalie](https://github.com/mesh-adaptation/goalie/blob/main/LICENSE), and [Movement](https://github.com/mesh-adaptation/movement/blob/main/LICENSE) have MIT licenses. Familiarise yourself with their terms.
 
 ## GitHub comments
 
@@ -14,7 +14,7 @@ Please read the page in its entirety before starting development work.
 ## Code comments
 
 * Make sure that comments are used wherever it isn't obvious what a piece of code is doing.
-* However, **do not** add comments when it is obvious, e.g.
+* However, avoid adding comments when it is obvious, e.g.
 ```
 # Rename the function
 f.rename("my_function")
@@ -33,7 +33,8 @@ The project board categories are:
 * **In review** - Issues for which there is at least one open Pull Request that has reviewers assigned to it.
 * **Done** - Issues that have been addressed.
 
-Notice that all the categories refer to [Issues](#issues). [Pull Requests](#pull-requests) should not be put on the project board.
+Notice that all the categories refer to [Issues](#issues).
+[Pull Requests](#pull-requests) should not be put on the project board.
 
 ### Other project boards
 
@@ -51,22 +52,29 @@ During the course of developing the mesh adaptation codes, it may be useful to s
 
 ## Pull Requests
 
-When you are ready to start work on an Issue, the recommended workflow is as follows. Note that if you are not a member of the `mesh-adaptation` organisation then you will have to fork the repository that you wish to contribute to.
+When you are ready to start work on an Issue, the recommended workflow is as follows.
+Note that if you are not a member of the `mesh-adaptation` organisation then you will have to fork the repository that you wish to contribute to.
 1. *Command line:* Check out the `main` branch (or whichever other branch you wish to start work from the head of).
 2. *Command line:* Run `git pull` to make sure you have the latest changes.
 3. *Command line:* Create a new branch with `git checkout -b XX_<branch_name>`, where `XX` is the Issue number and the branch name uses [snake_case](https://en.wikipedia.org/wiki/Snake_case), e.g., `3_blind_mice`.
-4. *Command line:* Whenever you make a change, commit it with a message starting with `#XX`, where again `XX` is the Issue number. This will provide updates to the Issue on progress that has been made (in the next step). Note: to start a commit message with a `#` you will need to change the comment character used by Git. To do this (setting the character to `&`, say):`git config --global core.commentChar &`. Also note: formatting checks may cause your commits to fail on the first attempt - see [below](#formatting) for details.
+4. *Command line:* When you commit a change, it can be beneficial to include a link the the issue in the commit message. Do this with `#XX`, where again `XX` is the Issue number<sup>1</sup>. This will provide updates to the Issue on progress that has been made (in the next step). Note: formatting checks may cause your commits to fail on the first attempt - see [below](#formatting) for details.
 5. *Command line:* If you are adding new functionality then please add new tests to check things are working properly. (See the [Testing](#testing) section for more details.)
 6. *Command line:* If you haven't contributed to the package before, add yourself to the contributors list by editing the `authors` dictionary in the `pyproject.toml` file.
 7. *Command line:* Once you are happy with your changes, push them to GitHub with `git push`. If this is the first time you have pushed your branch, you will need to set the remote, too, e.g., `git push -u origin 3_blind_mice`.
 8. *GitHub:* The first time you push the branch, a URL hint will appear for you to open a corresponding Pull Request (PR). Use that link (or the New Pull Request button) to open a PR.
   * New PR links: <a href="https://github.com/mesh-adaptation/animate/compare" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/compare" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/compare" target="_blank" rel="noopener noreferrer">Movement</a>.
-9. *GitHub:* Start the PR text box with "Closes #XX.", where `XX` is the Issue number. If your PR addresses multiple issues then replicate this for each of them. These statements create links within GitHub such that merging the PR will close the corresponding Issues. Fill the rest of the text box with details of what the PR sets out to do and how it achieves this.
+9. *GitHub:* Start the PR text box with "Closes #XX.", where `XX` is the Issue number. If your PR addresses multiple issues then replicate this for each of them.<sup>2</sup> These statements create links within GitHub such that merging the PR will close the corresponding Issues. Fill the rest of the text box with details of what the PR sets out to do and how it achieves this.
 10. *GitHub:* In the right-hand panel, add yourself to the list of assignees and replicate any labels from the Issue. Do not set a Project - they are for Issues only.
 11. *GitHub:* Once you have pushed any changes required to make the [Test Suite](#test-suite) pass, assign one or more reviewer(s) (if in doubt of who to assign, put [jwallwork23](https://github.com/jwallwork23)).
 12. *GitHub:* See [below](#review-process) for details on the review process. If the reviewer(s) request changes, you will need to make edits to your branch and/or add comments to the PR to justify your approach. This will likely be an iterative back-and-forth process.
-13. *GitHub*: Once the reviewer(s) are happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. DO NOT click this button until the PR has been approved. It is good practice to delete your branch using the purple button once you have done this.
+13. *GitHub*: Once the reviewer(s) are happy with the changes, they will approve the changes and leave you to click the green "Merge pull request" button. You will not be able to click this button until the PR has received at least one approval. It is good practice to delete your branch using the purple button once you have done this.
 14. *Command line*: Remember to delete your local copy of the branch, too. This can be achieved with (for example) `git branch -D 3_blind_mice`.
+
+Notes:
+
+<sup>1</sup> If you wish to start a commit message with a `#` you will need to change the comment character used by Git. To do this (setting the character to `&`, say):`git config core.commentChar "&"`.
+
+<sup>2</sup> Sometimes "Partially addresses #XX." might be more appropriate.
 
 ## Review Process
 
@@ -79,7 +87,7 @@ The recommended workflow for the **reviewer(s)** to follow is as follows:
 4. *Command line* (optional, but recommended): Check out the branch associated with the PR and run tests locally, for example any that have been mentioned specifically in the PR, any new demos introduced, and/or any other cases that you might be concerned about.
 5. *GitHub*: Once you are satisfied that you have made a decision about the PR, return to the "Files changed" tab and click the green "Review changes" button on the right-hand side. Choose to simply leave a comment (no conclusion yet), approve, or request changes for the PR and leave a summary comment justifying this choice.
 6. *GitHub*: If you did not approve the changes then there may be an iterative back-and-forth between the developer(s) and reviewer(s). In each iteration, follow the process outlined in points 1-5 above.
-7. *GitHub*: Upon approving the PR, DO NOT click merge - leave them to do that, as they might notice something they forgot at the last minute.
+7. *GitHub*: Upon approving the PR, leave the author to click the green "Merge pull request" button, as they might notice something they forgot at the last minute.
 
 ## Testing
 
