@@ -12,7 +12,7 @@ The first approach uses the default MPI packages found in the path.
 Run the following code to download and install Firedrake and PETSc using the associated shell script and bespoke PETSc options:
 ```
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake.sh
-curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_options.txt
+curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_configure_options.txt
 source install_firedrake.sh
 ```
 
@@ -21,7 +21,7 @@ source install_firedrake.sh
 The second approach allows customisation of the MPI packages by editing the associated shell script. First, download the install script and bespoke PETSc options using `curl`:
 ```
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake_custom_mpi.sh
-curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_options.txt
+curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_configure_options.txt
 ```
 Edit `install_firedrake_custom_mpi.sh` as desired. Then run the install script using `source`:
 ```
