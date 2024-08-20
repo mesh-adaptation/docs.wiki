@@ -32,8 +32,8 @@ source install_firedrake_custom_mpi.sh
 
 A bespoke Firedrake Docker image exists and can be downloaded and installed as an alternative to the above:
 ```
-docker pull jwallwork/firedrake-parmmg
-docker run --rm -it -v ${HOME}:${HOME} jwallwork/firedrake-parmmg
+docker pull ghcr.io/mesh-adaptation/firedrake-parmmg:latest
+docker run --rm -it -v ${HOME}:${HOME} ghcr.io/mesh-adaptation/firedrake-parmmg:latest
 ```
 
 NOTE: by installing via a Docker image with ``${HOME}`` you are giving Docker access to your home space.
