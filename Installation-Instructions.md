@@ -1,5 +1,5 @@
 The following installation instructions assume a Linux or WSL operating system.
-The mesh adaptation modules are dependent on a custom setup for Firedrake with PETSc from either a [shell script](#installing-firedrake-via-shell-script) or a [Docker image](#installing-firedrake-via-docker-image).
+The mesh adaptation modules are dependent on a custom setup for Firedrake with PETSc from either a [Makefile](#default-approach) or a [Docker image](#installing-firedrake-via-docker-image).
 Once Firedrake is installed (or if you already have a working installation), see the section on [installing Animate, Goalie, or Movement](#installing-animate-goalie-or-movement).
 
 ## Installing Firedrake with custom PETSc
@@ -9,28 +9,28 @@ Firedrake and PETSc are required by Animate, Goalie, and Movement. Choose from t
 ### Default approach
 
 The first approach uses the default MPI packages found in the path.
-Run the following code to download and install Firedrake and PETSc using the associated shell script and bespoke PETSc options:
+Run the following code to download and install Firedrake and PETSc using the associated Makefile and bespoke PETSc options:
 ```
-curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake.sh
+curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/Makefile
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_configure_options.txt
-source install_firedrake.sh
+make install
 ```
 
 ### Custom MPI approach
 
-The second approach allows customisation of the MPI packages by editing the associated shell script. First, download the install script and bespoke PETSc options using `curl`:
+The second approach allows customisation of the MPI packages by passing arguments to the associated Makefile. First, download the Makefile and bespoke PETSc options using `curl`:
 ```
-curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/install_firedrake_custom_mpi.sh
+curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/Makefile
 curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/main/install/petsc_configure_options.txt
 ```
-Edit `install_firedrake_custom_mpi.sh` as desired. Then run the install script using `source`:
+When running `make install`, pass arguments for `MPICC`, `MPICXX`, `MPIF90`, and `MPIEXEC`:
 ```
-source install_firedrake_custom_mpi.sh
+make install MPICC=/path/to/mpicc MPICXX=/path/to/mpicxx MPIF90=/path/to/mpif90 MPIEXEC=/path/to/mpiexec
 ```
 
-## Docker image approach
+## Docker container approach
 
-A bespoke Firedrake Docker image exists and can be downloaded and installed as an alternative to the above:
+A bespoke Firedrake Docker container exists and can be downloaded and installed as an alternative to the above:
 ```
 docker pull ghcr.io/mesh-adaptation/firedrake-parmmg:latest
 docker run --rm -it -v ${HOME}:${HOME} ghcr.io/mesh-adaptation/firedrake-parmmg:latest
