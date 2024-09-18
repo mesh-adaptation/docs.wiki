@@ -16,6 +16,15 @@ curl -O https://raw.githubusercontent.com/mesh-adaptation/mesh-adaptation-docs/m
 make install
 ```
 
+The `make install` command accepts several optional arguments:
+* `FIREDRAKE_ENV` for setting the Firedrake virtual environment name. Defaults to `firedrake-mmmyy`, where `mmm` is the first three letters of the current month and `yy` are the last two digits of the current year.
+* `BUILD_DIR` for setting the build directory. Defaults to the current directory.
+* `PETSC_CONFIGURE_FILE` for setting the PETSc configure options. Defaults to `petsc_configure_options.txt`.
+These options may be combined, e.g.:
+```
+make install FIREDRAKE_ENV=firedrake-dev BUILD_DIR=/scratch PETSC_CONFIGURE_FILE=my_configure_file.txt
+```
+
 ### Custom MPI approach
 
 The second approach allows customisation of the MPI packages by passing arguments to the associated Makefile. First, download the Makefile and bespoke PETSc options using `curl`:
