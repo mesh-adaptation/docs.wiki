@@ -5,6 +5,10 @@ However, the practices outlined here are meant as recommendations for new develo
 
 [Animate](https://github.com/mesh-adaptation/animate/blob/main/LICENSE), [Goalie](https://github.com/mesh-adaptation/goalie/blob/main/LICENSE), and [Movement](https://github.com/mesh-adaptation/movement/blob/main/LICENSE) have MIT licenses. Familiarise yourself with their terms.
 
+## Setting up development environment
+
+To prepare for the development of the Mesh Adaptation package you are interested in, please follow the [installation instructions](../Installation-Instructions#installing-mesh-adaptation-modules), but replace `make install` with `make install_dev`. This will install development dependencies (such as pytest for testing and Ruff for code linting and formatting), in addition to mandatory production dependencies. The full list of dependencies can be found in the `pyproject.toml` file of each package's repository.
+
 ## GitHub comments
 
 * If you make a comment anywhere in the GitHub API (e.g., on an Issue or PR) and realise it wasn't quite right, **do not** delete the comment. Many users have GitHub configured to send them emails and trying to track down a deleted comment from an email can cause a lot of confusion.
