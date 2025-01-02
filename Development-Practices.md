@@ -32,10 +32,12 @@ The three Mesh Adaptation codes and their documentation repo have a shared [Proj
 The project board categories are:
 * **Backlog** - Issues that have been flagged but there are not currently any plans to address them.
 * **Priority** - Issues that have been flagged as important and should be addressed as soon as possible.
-* **In progress** - Issues for which one or more developers are currently working on addressing.
 * **Blocked** - Issues that cannot be progressed until one or more other issues are addressed.
-* **In review** - Issues for which there is at least one open Pull Request that has reviewers assigned to it.
-* **Done** - Issues that have been addressed.
+* **In progress** - Issues for which one or more developers are currently working on addressing.
+* **Ready for review** - Issues for which there is at least one open Pull Request that has reviewers assigned to it, but which hasn't been reviewed yet.
+* **Reviewed with actions** - Issues for which there is at least one open Pull Request that has been reviewed and changes have been requested from the reviewer, but not yet actioned.
+* **Discuss** - Issues that should be discussed at an upcoming development meeting.
+* **Done** - Issues that have been addressed or are no longer valid.
 
 Notice that all the categories refer to [Issues](#issues).
 [Pull Requests](#pull-requests) should not be put on the project board.
