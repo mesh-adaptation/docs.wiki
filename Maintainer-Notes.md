@@ -1,1 +1,1 @@
-*[Maintainer Notes will appear here.]*
+*\[Maintainer Notes will appear here.]*

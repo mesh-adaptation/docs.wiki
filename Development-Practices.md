@@ -11,18 +11,19 @@ To prepare for the development of the Mesh Adaptation package you are interested
 
 ## GitHub comments
 
-* If you make a comment anywhere in the GitHub API (e.g., on an Issue or PR) and realise it wasn't quite right, **do not** delete the comment. Many users have GitHub configured to send them emails and trying to track down a deleted comment from an email can cause a lot of confusion.
-  * Instead of deleting the comment, edit it and use ~~strikeout~~ to delete the offending text. (To do this, put `~~` before and after the text you want to strike out.)
-  * For extra clarity, add another comment starting with "Edit:", which explains that what you said was incorrect and why.
+*   If you make a comment anywhere in the GitHub API (e.g., on an Issue or PR) and realise it wasn't quite right, **do not** delete the comment. Many users have GitHub configured to send them emails and trying to track down a deleted comment from an email can cause a lot of confusion.
+    *   Instead of deleting the comment, edit it and use ~~strikeout~~ to delete the offending text. (To do this, put `~~` before and after the text you want to strike out.)
+    *   For extra clarity, add another comment starting with "Edit:", which explains that what you said was incorrect and why.
 
 ## Code comments
 
-* Make sure that comments are used wherever it isn't obvious what a piece of code is doing.
-* However, avoid adding comments when it is obvious, e.g.
-```
-# Rename the function
-f.rename("my_function")
-```
+*   Make sure that comments are used wherever it isn't obvious what a piece of code is doing.
+*   However, avoid adding comments when it is obvious, e.g.
+
+<!---->
+
+    # Rename the function
+    f.rename("my_function")
 
 ## Projects
 
@@ -30,14 +31,15 @@ f.rename("my_function")
 
 The three Mesh Adaptation codes and their documentation repo have a shared [Project board](https://github.com/orgs/mesh-adaptation/projects/2/views/1) for ongoing development work.
 The project board categories are:
-* **Backlog** - Issues that have been flagged but there are not currently any plans to address them.
-* **Priority** - Issues that have been flagged as important and should be addressed as soon as possible.
-* **Blocked** - Issues that cannot be progressed until one or more other issues are addressed.
-* **In progress** - Issues for which one or more developers are currently working on addressing.
-* **Ready for review** - Issues for which there is at least one open Pull Request that has reviewers assigned to it, but which hasn't been reviewed yet.
-* **Reviewed with actions** - Issues for which there is at least one open Pull Request that has been reviewed and changes have been requested from the reviewer, but not yet actioned.
-* **Discuss** - Issues that should be discussed at an upcoming development meeting.
-* **Done** - Issues that have been addressed or are no longer valid.
+
+*   **Backlog** - Issues that have been flagged but there are not currently any plans to address them.
+*   **Priority** - Issues that have been flagged as important and should be addressed as soon as possible.
+*   **Blocked** - Issues that cannot be progressed until one or more other issues are addressed.
+*   **In progress** - Issues for which one or more developers are currently working on addressing.
+*   **Ready for review** - Issues for which there is at least one open Pull Request that has reviewers assigned to it, but which hasn't been reviewed yet.
+*   **Reviewed with actions** - Issues for which there is at least one open Pull Request that has been reviewed and changes have been requested from the reviewer, but not yet actioned.
+*   **Discuss** - Issues that should be discussed at an upcoming development meeting.
+*   **Done** - Issues that have been addressed or are no longer valid.
 
 Notice that all the categories refer to [Issues](#issues).
 [Pull Requests](#pull-requests) should not be put on the project board, except if they do not have a linked issue. (See [below](#issues) for special cases in which this might occur.)
@@ -50,25 +52,28 @@ The current recommendation is to create new views for new pieces of work, rather
 
 ## Issues
 
-* If you identify a bug, missing feature, or other issue with one of the codes then raise an Issue for it:
-  * New Issue links: <a href="https://github.com/mesh-adaptation/animate/issues/new/choose" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/issues/new/choose" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/issues/new/choose" target="_blank" rel="noopener noreferrer">Movement</a>.
-* If you are happy to take on a particular Issue, please say so in the issue and a maintainer will assign it to you.
-* In general, every Pull Request should have an associated Issue. (Think of Issues like a ticketing system.) An exception is for trivial changes, such as typo fixes. In these cases, feel free to open a PR without a linked issue.
+*   If you identify a bug, missing feature, or other issue with one of the codes then raise an Issue for it:
+    *   New Issue links: <a href="https://github.com/mesh-adaptation/animate/issues/new/choose" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/issues/new/choose" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/issues/new/choose" target="_blank" rel="noopener noreferrer">Movement</a>.
+*   If you are happy to take on a particular Issue, please say so in the issue and a maintainer will assign it to you.
+*   In general, every Pull Request should have an associated Issue. (Think of Issues like a ticketing system.) An exception is for trivial changes, such as typo fixes. In these cases, feel free to open a PR without a linked issue.
 
 ## Pull Requests
 
 When you are ready to start work on an Issue, the recommended workflow is as follows.
 Note that if you are not a member of the `mesh-adaptation` organisation then you will have to fork the repository that you wish to contribute to.
-1. *Command line:* Check out the `main` branch (or whichever other branch you wish to start work from the head of).
-2. *Command line:* Run `git pull` to make sure you have the latest changes.
-3. *Command line:* Create a new branch with `git checkout -b XX_<branch_name>`, where `XX` is the Issue number and the branch name uses [snake_case](https://en.wikipedia.org/wiki/Snake_case), e.g., `3_blind_mice`.
-4. *Command line:* If you are adding new functionality then please add new tests to check things are working properly. (See the [Testing](#testing) section for more details.)
-5. *Command line:* If you haven't contributed to the package before, add yourself to the contributors list by editing the `authors` dictionary in the `pyproject.toml` file.
-6. *Command line:* Once you are happy with your changes, push them to GitHub with `git push`. If this is the first time you have pushed your branch, you will need to set the remote, too, e.g., `git push -u origin 3_blind_mice`.
-7. *GitHub:* The first time you push the branch, a URL hint will appear for you to open a corresponding Pull Request (PR). Use that link (or the New Pull Request button) to open a PR.
-  * New PR links: <a href="https://github.com/mesh-adaptation/animate/compare" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/compare" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/compare" target="_blank" rel="noopener noreferrer">Movement</a>.
-8. *GitHub:* Start the PR text box with "Closes #XX.", where `XX` is the Issue number. If your PR addresses multiple issues then replicate this for each of them.<sup>1</sup> These statements create links within GitHub such that merging the PR will close the corresponding Issues. Fill the rest of the text box with details of what the PR sets out to do and how it achieves this.
-9. *GitHub:* Once you have pushed any changes required to make the [Test Suite](#test-suite) pass, mark the PR as ready for review.
+
+1.  *Command line:* Check out the `main` branch (or whichever other branch you wish to start work from the head of).
+2.  *Command line:* Run `git pull` to make sure you have the latest changes.
+3.  *Command line:* Create a new branch with `git checkout -b XX_<branch_name>`, where `XX` is the Issue number and the branch name uses [snake\_case](https://en.wikipedia.org/wiki/Snake_case), e.g., `3_blind_mice`.
+4.  *Command line:* If you are adding new functionality then please add new tests to check things are working properly. (See the [Testing](#testing) section for more details.)
+5.  *Command line:* If you haven't contributed to the package before, add yourself to the contributors list by editing the `authors` dictionary in the `pyproject.toml` file.
+6.  *Command line:* Once you are happy with your changes, push them to GitHub with `git push`. If this is the first time you have pushed your branch, you will need to set the remote, too, e.g., `git push -u origin 3_blind_mice`.
+7.  *GitHub:* The first time you push the branch, a URL hint will appear for you to open a corresponding Pull Request (PR). Use that link (or the New Pull Request button) to open a PR.
+
+*   New PR links: <a href="https://github.com/mesh-adaptation/animate/compare" target="_blank" rel="noopener noreferrer">Animate</a>, <a href="https://github.com/mesh-adaptation/goalie/compare" target="_blank" rel="noopener noreferrer">Goalie</a>, <a href="https://github.com/mesh-adaptation/movement/compare" target="_blank" rel="noopener noreferrer">Movement</a>.
+
+8.  *GitHub:* Start the PR text box with "Closes #XX.", where `XX` is the Issue number. If your PR addresses multiple issues then replicate this for each of them.<sup>1</sup> These statements create links within GitHub such that merging the PR will close the corresponding Issues. Fill the rest of the text box with details of what the PR sets out to do and how it achieves this.
+9.  *GitHub:* Once you have pushed any changes required to make the [Test Suite](#test-suite) pass, mark the PR as ready for review.
 10. *GitHub:* See [below](#review-process) for details on the review process. If the reviewer(s) request changes, you will need to make edits to your branch and/or add comments to the PR to justify your approach. This will likely be an iterative back-and-forth process.
 11. *Command line*: Remember to delete your local copy of the branch, too. This can be achieved with (for example) `git branch -D 3_blind_mice`.
 
@@ -81,13 +86,14 @@ Notes:
 Here we assume two parties: **the developer(s)** who wrote the code in the PR and **the reviewer(s)** who have been assigned to review the PR.
 We also assume that the process outlined in the [Pull Requests](#pull-requests) section above has been followed up to and including point 9.
 The recommended workflow for the **reviewer(s)** to follow is as follows:
-1. *GitHub*: Read through the PR description and any comments that have been left, replying if appropriate.
-2. *GitHub*: Check that all tests in the test suite have passed - the latest commit should have a green tick on the right-hand side. If there is a red cross then at least one test has failed.
-3. *GitHub*: Click the "Files changed" tab to view the code changes being proposed. You can leave inline comments on specific lines by clicking a specific line number or clicking and dragging over a range of line numbers. You can also leave comments on specific files using the speech bubble icon at the top of the changeset for that file.
-4. *Command line* (optional, but recommended): Check out the branch associated with the PR and run tests locally, for example any that have been mentioned specifically in the PR, any new demos introduced, and/or any other cases that you might be concerned about.
-5. *GitHub*: Once you are satisfied that you have made a decision about the PR, return to the "Files changed" tab and click the green "Review changes" button on the right-hand side. Choose to simply leave a comment (no conclusion yet), approve, or request changes for the PR and leave a summary comment justifying this choice.
-6. *GitHub*: If you did not approve the changes then there may be an iterative back-and-forth between the developer(s) and reviewer(s). In each iteration, follow the process outlined in points 1-5 above.
-7. *GitHub*: Upon approving the PR, leave the author to click the green "Merge pull request" button, as they might notice something they forgot at the last minute.
+
+1.  *GitHub*: Read through the PR description and any comments that have been left, replying if appropriate.
+2.  *GitHub*: Check that all tests in the test suite have passed - the latest commit should have a green tick on the right-hand side. If there is a red cross then at least one test has failed.
+3.  *GitHub*: Click the "Files changed" tab to view the code changes being proposed. You can leave inline comments on specific lines by clicking a specific line number or clicking and dragging over a range of line numbers. You can also leave comments on specific files using the speech bubble icon at the top of the changeset for that file.
+4.  *Command line* (optional, but recommended): Check out the branch associated with the PR and run tests locally, for example any that have been mentioned specifically in the PR, any new demos introduced, and/or any other cases that you might be concerned about.
+5.  *GitHub*: Once you are satisfied that you have made a decision about the PR, return to the "Files changed" tab and click the green "Review changes" button on the right-hand side. Choose to simply leave a comment (no conclusion yet), approve, or request changes for the PR and leave a summary comment justifying this choice.
+6.  *GitHub*: If you did not approve the changes then there may be an iterative back-and-forth between the developer(s) and reviewer(s). In each iteration, follow the process outlined in points 1-5 above.
+7.  *GitHub*: Upon approving the PR, leave the author to click the green "Merge pull request" button, as they might notice something they forgot at the last minute.
 
 ## Testing
 
@@ -98,9 +104,10 @@ All tests which do not make use of the adjoint, i.e., annotation is not turned o
 ### Unit tests
 
 The unit tests use Python's `unittest` module to check the core functionalities of the modules work as expected:
-* Check functions and methods are usable.
-* Check that, given some input values, functions and methods produce the expected output values.
-* Check exceptions are raised in the cases where they would be expected and that they have the expected error messages.
+
+*   Check functions and methods are usable.
+*   Check that, given some input values, functions and methods produce the expected output values.
+*   Check exceptions are raised in the cases where they would be expected and that they have the expected error messages.
 
 ### Integration tests
 
@@ -128,11 +135,11 @@ To view and interact with the coverage report in HTML format, open the `htmlcov/
 
 ### Notes on testing
 
-* Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test is currently running.
-* The GitHub Actions workflows define a `GITHUB_ACTIONS_TEST_RUN` environment variable before running the tests. This can be used for debugging issues in the CI.
-* If a developer pushes a commit to a PR with CI tests that are still running, those tests will be cancelled and a new batch of tests will start using the most recent branch version.
-* Developers may also cancel GitHub Actions jobs if they deem it necessary, for example if a job looks like it has hung.
-* The CI tests technically run the `make coverage` command rather than `make test`. The coverage report summary is printed to screen within the GitHub Actions job and this can be viewed. However, the actual coverage percentage is not checked as part of the tests at present.
+*   Each package has a `<PACKAGE>_REGRESSION_TEST` environment variable, which tells the OS a regression test is currently running.
+*   The GitHub Actions workflows define a `GITHUB_ACTIONS_TEST_RUN` environment variable before running the tests. This can be used for debugging issues in the CI.
+*   If a developer pushes a commit to a PR with CI tests that are still running, those tests will be cancelled and a new batch of tests will start using the most recent branch version.
+*   Developers may also cancel GitHub Actions jobs if they deem it necessary, for example if a job looks like it has hung.
+*   The CI tests technically run the `make coverage` command rather than `make test`. The coverage report summary is printed to screen within the GitHub Actions job and this can be viewed. However, the actual coverage percentage is not checked as part of the tests at present.
 
 ## Formatting
 
@@ -143,9 +150,9 @@ The configuration for Ruff can be found in the `pyproject.toml` files for each p
 ### Linting
 
 Ruff can be invoked for linting manually from the command line using
-```
-ruff check /path/to/code
-```
+
+    ruff check /path/to/code
+
 This will check the code meets the formatting specifications.
 It can be applied to the whole package using the `make lint` command.
 The latter is also applied as part of the CI test suite and must pass in order for a PR to be merged.
@@ -154,9 +161,8 @@ The latter is also applied as part of the CI test suite and must pass in order f
 
 Ruff can also be used to format the code according to specifications.
 This can be achieved with
-```
-ruff format /path/to/code
-```
+
+    ruff format /path/to/code
 
 ### Pre-commit hook
 
@@ -170,10 +176,11 @@ In some cases, there will still be formatting issues that you will need to fix m
 
 The [Mesh Adaptation Docs repository](https://github.com/mesh-adaptation/docs) contains the configuration files for the bespoke Firedrake Docker image mentioned on the [installation instructions page](./Installation-instructions).
 This Docker image closely follows the ["Firedrake vanilla"](https://github.com/firedrakeproject/firedrake/blob/master/docker/Dockerfile.vanilla) one, but makes some modifications:
-* Configure PETSc, installing Mmg, ParMmg, and their dependencies;
-* Build PETSc and its other dependencies;
-* Install Firedrake and its other dependencies;
-* Install Animate, Goalie, Movement, and their other dependencies.
+
+*   Configure PETSc, installing Mmg, ParMmg, and their dependencies;
+*   Build PETSc and its other dependencies;
+*   Install Firedrake and its other dependencies;
+*   Install Animate, Goalie, Movement, and their other dependencies.
 
 The Docker image is automatically updated every Saturday night using GitHub Actions.
 If this update is successful then the result is pushed to the Github Container Registry and used for subsequent CI jobs.

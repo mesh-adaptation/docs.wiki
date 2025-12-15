@@ -2,9 +2,9 @@
 
 ## General Users
 
-* [Webpage](mesh-adaptation.github.io), including the manual, demos, and API documentation.
-* [Installation instructions](./Installation-Instructions).
-* [Citing Animate, Goalie, and/or Movement](./Citing).
+*   [Webpage](mesh-adaptation.github.io), including the manual, demos, and API documentation.
+*   [Installation instructions](./Installation-Instructions).
+*   [Citing Animate, Goalie, and/or Movement](./Citing).
 
 ## Developers
 
@@ -16,4 +16,4 @@ Please refer to the [Maintainer Notes](./Maintainer-Notes) for important informa
 
 ## Advanced Usage
 
-* [Running on HPC](./Running-on-HPC).
+*   [Running on HPC](./Running-on-HPC).
